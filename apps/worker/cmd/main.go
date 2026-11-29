@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/pitabwire/frame/v2"
-	"github.com/pitabwire/frame/v2/config"
-	"github.com/pitabwire/frame/v2/datastore"
+	"github.com/pitabwire/frame/v3"
+	"github.com/pitabwire/frame/v3/config"
+	"github.com/pitabwire/frame/v3/datastore"
 	"github.com/pitabwire/util"
 
 	appconfig "github.com/antinvestor/builder/apps/worker/config"
