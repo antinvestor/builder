@@ -7,7 +7,7 @@ toolchain go1.26.1
 require (
 	github.com/boundaryml/baml v0.226.3
 	github.com/docker/docker v28.5.2+incompatible
-	github.com/pitabwire/frame/v3 v3.0.4
+	github.com/pitabwire/frame/v3 v3.0.6
 	github.com/pitabwire/util v0.9.1
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/xid v1.6.0
@@ -101,7 +101,7 @@ require (
 	github.com/prometheus/common v0.74.0 // indirect
 	github.com/prometheus/otlptranslator v1.0.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
-	github.com/shirou/gopsutil/v4 v4.26.10 // indirect
+	github.com/shirou/gopsutil/v4 v4.26.11 // indirect
 	github.com/sirupsen/logrus v1.10.2 // indirect
 	github.com/spiffe/go-spiffe/v2 v2.10.0 // indirect
 	github.com/testcontainers/testcontainers-go v0.45.0 // indirect
