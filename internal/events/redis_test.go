@@ -45,22 +45,12 @@ func getRedisClient(t *testing.T) *redis.Client {
 }
 
 func cleanupTestKeys(ctx context.Context, client *redis.Client) {
-	// Clean up dedup keys
-	iter := client.Scan(ctx, 0, "dedup:*", 0).Iterator()
-	for iter.Next(ctx) {
-		client.Del(ctx, iter.Val())
-	}
-
-	// Clean up lock keys
-	iter = client.Scan(ctx, 0, "lock:*", 0).Iterator()
-	for iter.Next(ctx) {
-		client.Del(ctx, iter.Val())
-	}
-
-	// Clean up seq keys
-	iter = client.Scan(ctx, 0, "seq:*", 0).Iterator()
-	for iter.Next(ctx) {
-		client.Del(ctx, iter.Val())
+	// Clean up dedup, lock and seq keys.
+	for _, pattern := range []string{"dedup:*", "lock:*", "seq:*"} {
+		iter := client.Scan(ctx, 0, pattern, 0).Iterator()
+		for key := range iter.Vals(ctx) {
+			client.Del(ctx, key)
+		}
 	}
 }
 
