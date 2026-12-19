@@ -378,4 +378,4 @@ make nats-monitor                # Watch events
 
 ## License
 
-[License information here]
+[Apache License 2.0](LICENSE)

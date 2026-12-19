@@ -250,4 +250,4 @@ See [Deployment Guide](./deployment-guide.md) for production deployment instruct
 
 ## License
 
-Copyright (c) 2024-2025 Antinvestor. All rights reserved.
+[Apache License 2.0](../LICENSE)
