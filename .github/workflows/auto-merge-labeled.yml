@@ -1,15 +1,28 @@
 name: Auto-Merge Labeled PRs
 on:
+  # Merge Dependabot PRs as soon as their checks finish.
+  workflow_run:
+    workflows:
+      - "Changelog CI"
+      - "Dockerfile Multi-Arch Lint"
+      - "Release Drafter"
+      - "golangci-lint"
+      - "Publish New Release"
+      - "Release docker images for all apps"
+      - "Service testing action"
+    types: [completed]
   schedule:
-    # Offset from :00 (busiest for scheduled runs).
     - cron: "14,34,54 * * * *"
   workflow_dispatch: {}
-  pull_request:
-    types: [labeled]
 jobs:
   auto-merge:
-    # Dependabot adds several labels at once; only the auto-merge label matters.
-    if: github.event_name != 'pull_request' || github.event.label.name == 'auto-merge'
+    # On workflow_run only react to pull-request runs and Dependabot branch
+    # pushes; skip push-to-main, tags and scheduled maintenance workflows.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.event == 'pull_request' ||
+      github.event.workflow_run.event == 'pull_request_target' ||
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     permissions:
       actions: read
       checks: read
