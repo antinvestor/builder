@@ -1,9 +1,6 @@
 name: Release docker images for all apps
 
 on:
-  create:
-    tags:
-      - "v*.*.*"
   push:
     tags:
       - "v*.*.*"
