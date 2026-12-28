@@ -11,18 +11,13 @@ on:
       - "Release docker images for all apps"
       - "Service testing action"
     types: [completed]
+    branches:
+      - "dependabot/**"
   schedule:
     - cron: "14,34,54 * * * *"
   workflow_dispatch: {}
 jobs:
   auto-merge:
-    # On workflow_run only react to pull-request runs and Dependabot branch
-    # pushes; skip push-to-main, tags and scheduled maintenance workflows.
-    if: >-
-      github.event_name != 'workflow_run' ||
-      github.event.workflow_run.event == 'pull_request' ||
-      github.event.workflow_run.event == 'pull_request_target' ||
-      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     permissions:
       actions: write
       checks: read
